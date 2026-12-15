@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-bhr
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bhrmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-bhr")
+  (:iri-base "https://itonami.cloud/ns/bhr-market-entry-compliance#")
+
+  (class :bhr-market-entry-compliance/BahrainEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:bhr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bhr-market-entry-compliance/entityId)
+    (:required [:bhr-market-entry-compliance/entityId :bhr-market-entry-compliance/legalName :bhr-market-entry-compliance/iso3166Code :bhr-market-entry-compliance/registrationDate :bhr-market-entry-compliance/isSme :bhr-market-entry-compliance/complianceScore :bhr-market-entry-compliance/registryId])
+    (:invariant "An entity may only advance to a compliance phase if all preceding phases are marked completed and the entity's iso3166Code equals 'BHR'.")
+    (:meaning "governor"))
+
+  (class :bhr-market-entry-compliance/StatuteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:bhr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bhr-market-entry-compliance/statuteId)
+    (:required [:bhr-market-entry-compliance/statuteId :bhr-market-entry-compliance/statuteTitle :bhr-market-entry-compliance/sourceUrl :bhr-market-entry-compliance/retrievedAt :bhr-market-entry-compliance/isVerified :bhr-market-entry-compliance/provisionCount :bhr-market-entry-compliance/entityId])
+    (:invariant "A statute record is considered verified only if its sourceUrl was actually fetched and read on the retrievedAt timestamp; no statute may exi")
+    (:meaning "fact-source"))
+
+  (class :bhr-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:bhr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bhr-market-entry-compliance/catalogEntryId)
+    (:required [:bhr-market-entry-compliance/catalogEntryId :bhr-market-entry-compliance/category :bhr-market-entry-compliance/nameArabic :bhr-market-entry-compliance/nameEnglish :bhr-market-entry-compliance/sourceUrl :bhr-market-entry-compliance/retrievedAt :bhr-market-entry-compliance/statuteId])
+    (:invariant "Every culture catalog entry must cite a source URL that was actually fetched and read; entries without spec-basis must never be fabricated.")
+    (:meaning "catalog"))
+
+  (class :bhr-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:bhr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bhr-market-entry-compliance/phaseId)
+    (:required [:bhr-market-entry-compliance/phaseId :bhr-market-entry-compliance/phaseName :bhr-market-entry-compliance/sequenceOrder :bhr-market-entry-compliance/isCompleted :bhr-market-entry-compliance/startedAt :bhr-market-entry-compliance/completedAt :bhr-market-entry-compliance/entityId])
+    (:invariant "Once an audit ledger entry is sealed (isImmutable = true), its payloadHash and occurredAt fields must never be modified.")
+    (:meaning "ledger"))
+
+  (class :bhr-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:bhr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bhr-market-entry-compliance/ledgerEntryId)
+    (:required [:bhr-market-entry-compliance/ledgerEntryId :bhr-market-entry-compliance/eventType :bhr-market-entry-compliance/actorId :bhr-market-entry-compliance/occurredAt :bhr-market-entry-compliance/payloadHash :bhr-market-entry-compliance/isImmutable :bhr-market-entry-compliance/phaseId])
+    (:invariant "The sum of activeApplications and completedApplications in the MarketEntryRegistry must never exceed totalApplications.")
+    (:meaning "registry"))
+
+  (class :bhr-market-entry-compliance/MarketEntryRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:bhr-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bhr-market-entry-compliance/registryId)
+    (:required [:bhr-market-entry-compliance/registryId :bhr-market-entry-compliance/iso3166Code :bhr-market-entry-compliance/totalApplications :bhr-market-entry-compliance/activeApplications :bhr-market-entry-compliance/lastSyncedAt :bhr-market-entry-compliance/isOperational])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The authoritative registry of all market-entry applications and their current status for the BHR jurisdiction."))
+
+  (relation :bhr-market-entry-compliance/entityHasCompliancePhase
+    (:from :bhr-market-entry-compliance/BahrainEntity)
+    (:to :bhr-market-entry-compliance/CompliancePhase)
+    (:foreign-key :bhr-market-entry-compliance/entityId))
+
+  (relation :bhr-market-entry-compliance/entityReferencesStatute
+    (:from :bhr-market-entry-compliance/BahrainEntity)
+    (:to :bhr-market-entry-compliance/StatuteRecord)
+    (:foreign-key :bhr-market-entry-compliance/entityId))
+
+  (relation :bhr-market-entry-compliance/statuteRecordInfluencesCatalogEntry
+    (:from :bhr-market-entry-compliance/StatuteRecord)
+    (:to :bhr-market-entry-compliance/CultureCatalogEntry)
+    (:foreign-key :bhr-market-entry-compliance/statuteId))
+
+  (relation :bhr-market-entry-compliance/compliancePhaseGeneratesLedgerEntry
+    (:from :bhr-market-entry-compliance/CompliancePhase)
+    (:to :bhr-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :bhr-market-entry-compliance/phaseId))
+
+  (relation :bhr-market-entry-compliance/marketEntryRegistryTracksEntity
+    (:from :bhr-market-entry-compliance/MarketEntryRegistry)
+    (:to :bhr-market-entry-compliance/BahrainEntity)
+    (:foreign-key :bhr-market-entry-compliance/registryId))
+
+  (action :bhr-market-entry-compliance/verify-statute-source
+    (:target :bhr-market-entry-compliance/StatuteRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Fetches and reads the cited source URL for a statute record, marking it as verified if the content matches expectations."))
+
+  (action :bhr-market-entry-compliance/advance-compliance-phase
+    (:target :bhr-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks the current compliance phase as completed and initiates the next phase in the pipeline for the associated entity."))
+
+  (action :bhr-market-entry-compliance/register-culture-catalog-entry
+    (:target :bhr-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new entry to the national cultural catalog after verifying the cited source URL was actually fetched and read."))
+
+  (action :bhr-market-entry-compliance/seal-audit-ledger-entry
+    (:target :bhr-market-entry-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies an immutability seal to an audit ledger entry, computing and storing the payload hash for integrity verification."))
+
+  (action :bhr-market-entry-compliance/sync-market-entry-registry
+    (:target :bhr-market-entry-compliance/MarketEntryRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronizes the registry counts and status with the authoritative source of truth, updating lastSyncedAt timestamp."))
+
+)

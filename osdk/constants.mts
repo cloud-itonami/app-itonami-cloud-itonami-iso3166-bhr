@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-bhr" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.bhrmarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166bhr" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Bhr" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Bahrain Market-Entry & Procurement Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governs the Kingdom of Bahrain public-sector market-entry, procurement compliance, and national cultural-catalog lifecycle through ISO 3166-1 BHR-scoped entities, statute verification, and audit-ledge" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/bhr-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-BHR Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-BHR: cloud-itonami-iso3166-bhr" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166BhrToRepositoryAnchor",
+    "fromObject": "Iso3166BhrSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166BhrToCanonicalParent",
+    "fromObject": "Iso3166BhrSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-bhr-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "BahrainEntity": "entityId",
-  "StatuteRecord": "statuteId",
-  "CultureCatalogEntry": "catalogEntryId",
-  "CompliancePhase": "phaseId",
-  "AuditLedgerEntry": "ledgerEntryId",
-  "MarketEntryRegistry": "registryId"
+  "Iso3166BhrSchemeEntry": "schemeEntryId",
+  "Iso3166BhrConceptNode": "conceptNodeId",
+  "Iso3166BhrCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166BhrReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "verify-statute-source": {
-    "objectType": "StatuteRecord",
-    "primaryKey": "statuteId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166BhrSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "advance-compliance-phase": {
-    "objectType": "CompliancePhase",
-    "primaryKey": "phaseId"
+  "register-concept-node": {
+    "objectType": "Iso3166BhrConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "register-culture-catalog-entry": {
-    "objectType": "CultureCatalogEntry",
-    "primaryKey": "catalogEntryId"
-  },
-  "seal-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
-  },
-  "sync-market-entry-registry": {
-    "objectType": "MarketEntryRegistry",
-    "primaryKey": "registryId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166BhrCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePhase } from './CompliancePhase.js';
-import type { StatuteRecord } from './StatuteRecord.js';
-import type { MarketEntryRegistry } from './MarketEntryRegistry.js';
+import type { Iso3166BhrConceptNode } from './Iso3166BhrConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BahrainEntity {
+export namespace Iso3166BhrCrosswalkEdge {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3166Code'
-    | 'isSme'
-    | 'legalName'
-    | 'registrationDate'
-    | 'registryId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly compliancePhases: CompliancePhase.ObjectSet;
-    readonly referencedStatutes: StatuteRecord.ObjectSet;
-    readonly registry: $SingleLinkAccessor<MarketEntryRegistry>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166BhrConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,15 +58,15 @@ export namespace BahrainEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -79,33 +82,33 @@ export namespace BahrainEntity {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'MappingRelation'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSme'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSme: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly registryId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace BahrainEntity {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BahrainEntity, BahrainEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BhrCrosswalkEdge, Iso3166BhrCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BahrainEntity.Props = keyof BahrainEntity.Props,
-  > = $Osdk.Instance<BahrainEntity, OPTIONS, K>;
+    K extends keyof Iso3166BhrCrosswalkEdge.Props = keyof Iso3166BhrCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166BhrCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BahrainEntity.Props = keyof BahrainEntity.Props,
+    K extends keyof Iso3166BhrCrosswalkEdge.Props = keyof Iso3166BhrCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BahrainEntity extends $ObjectTypeDefinition {
+export interface Iso3166BhrCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BahrainEntity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166BhrCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BahrainEntity.ObjectSet;
-    props: BahrainEntity.Props;
-    linksType: BahrainEntity.Links;
-    strictProps: BahrainEntity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BahrainEntity';
-    description: 'A legal or natural person registered for market-entry in the Kingdom of Bahrain, tracked through the compliance pipeline.';
-    displayName: 'Bahrain Entity';
+    objectSet: Iso3166BhrCrosswalkEdge.ObjectSet;
+    props: Iso3166BhrCrosswalkEdge.Props;
+    linksType: Iso3166BhrCrosswalkEdge.Links;
+    strictProps: Iso3166BhrCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166BhrCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-BHR concepts to external registries.';
+    displayName: 'ISO3166-BHR Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,30 @@ export interface BahrainEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      compliancePhases: $ObjectMetadata.Link<CompliancePhase, true>;
-      referencedStatutes: $ObjectMetadata.Link<StatuteRecord, true>;
-      registry: $ObjectMetadata.Link<MarketEntryRegistry, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166BhrConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +193,15 @@ export interface BahrainEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +217,33 @@ export interface BahrainEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'MappingRelation'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSme'
+       *   display name: 'OntologyVerificationState'
        */
-      isSme: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'RepositoryAnchorId'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'TargetConceptCode'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryId'
+       *   display name: 'TargetSchemeCode'
        */
-      registryId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface BahrainEntity extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BahrainEntity';
+    rid: 'ri.Iso3166BhrCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BahrainEntity = {
+export const Iso3166BhrCrosswalkEdge = {
   type: 'object',
-  apiName: 'BahrainEntity',
+  apiName: 'Iso3166BhrCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BahrainEntity',
+    rid: 'ri.Iso3166BhrCrosswalkEdge',
   },
-} satisfies BahrainEntity & { internalDoNotUseMetadata: { rid: string } } as BahrainEntity;
+} satisfies Iso3166BhrCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166BhrCrosswalkEdge;

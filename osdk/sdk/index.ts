@@ -1,22 +1,16 @@
-export {
-  advanceCompliancePhase,
-  registerCultureCatalogEntry,
-  sealAuditLedgerEntry,
-  syncMarketEntryRegistry,
-  verifyStatuteSource,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  BahrainEntity,
-  CompliancePhase,
-  CultureCatalogEntry,
-  MarketEntryRegistry,
-  StatuteRecord,
+  RepositoryAnchor,
+  Iso3166BhrConceptNode,
+  Iso3166BhrCrosswalkEdge,
+  Iso3166BhrReceipt,
+  Iso3166BhrSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
